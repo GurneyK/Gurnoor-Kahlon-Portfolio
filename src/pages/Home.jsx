@@ -317,6 +317,12 @@ export default function Home() {
                 idea for a teaser or a deck and having the two hours it
                 usually takes to make one.
               </p>
+              <p className="mt-4 max-w-lg text-lg leading-relaxed text-[var(--color-paper-dim)]">
+                It now ships as skills and slash commands for Claude Code and
+                Codex: fast, beat-synced launch trailers, prompts for
+                AI-generated footage, and websites with a 3D hero that moves
+                as you scroll.
+              </p>
               <a
                 href={sideProject.repoUrl}
                 target="_blank"
