@@ -10,14 +10,58 @@ import material from "../assets/dmp/material.png";
 import supplierCommit from "../assets/dmp/supplier-commit.png";
 import fdDark from "../assets/dmp/fd_dark.png";
 import signin from "../assets/dmp/signin.png";
+import asn from "../assets/dmp/asn.png";
+import asnLine from "../assets/dmp/asn-line.png";
+import asnTimeline from "../assets/dmp/asn-timeline.png";
+import ask from "../assets/dmp/ask.png";
+import tour from "../assets/dmp/tour.png";
 
 const project = projects.find((p) => p.slug === "mission-control");
 
 const agents = [
   ["Forecast Drift", "Live", "Compares each weekly forecast pull with the locked yearly plan. Flags materials whose next-year total moved more than 15% or 30%, and why."],
   ["Supplier Commit", "Pilot", "Checks every morning that suppliers confirmed our purchase orders, and that stock lasts until the goods arrive."],
-  ["ASN Risk", "Next", "Will watch shipments, pickups and receipts for late or short deliveries."],
+  ["ASN Risk", "Pilot", "Follows every order line still on its way. Works out the chance it lands late, and whether that stops a plant."],
 ];
+
+const terms = [
+  ["Material", "An ingredient or a piece of packaging, like an oil or a bottle cap. Plants turn materials into finished products."],
+  ["Purchase order (PO)", "Our order to a supplier. Each line is one material, one amount and one date."],
+  ["Shipment notice (ASN)", "The supplier's message that the goods have left, with what is on the truck."],
+  ["Goods receipt (GR)", "The moment the plant books the delivery into SAP. Until then the stock doesn't count."],
+  ["Safety stock", "The cushion a plant keeps so a small delay doesn't stop production."],
+  ["Yearly plan (MRF)", "The locked forecast for next year. Weekly pulls are measured against it."],
+];
+
+const flows = [
+  ["asn", "Will it arrive in time?", "ASN Risk, from the morning list to a decision on one late PO line."],
+  ["weekly", "Weekly forecast review", "Forecast Drift: which forecast changes matter this week, and why."],
+  ["supplier", "Morning supplier check", "Supplier Commit: did suppliers confirm what we ordered?"],
+  ["material", "One material, three agents", "Follow one material from its forecast to the plant's dock."],
+  ["pattern", "Pattern or one-off?", "A carrier's record: is today's problem a habit?"],
+];
+
+const tourUrl = (id) => `${projects.find((p) => p.slug === "mission-control").liveUrl}?tour=${id}`;
+
+function Flows() {
+  return (
+    <div className="mt-6 grid gap-3 sm:grid-cols-2">
+      {flows.map(([id, title, desc]) => (
+        <a
+          key={id}
+          href={tourUrl(id)}
+          target="_blank"
+          rel="noreferrer"
+          className="group rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 transition-colors hover:border-[var(--color-paper-mute)]"
+        >
+          <p className="text-base font-semibold text-[var(--color-paper)]">{title}</p>
+          <p className="mt-1 text-sm text-[var(--color-paper-mute)]">{desc}</p>
+          <p className="mt-3 text-sm font-medium text-[var(--color-paper)] group-hover:underline">Try this flow ↗</p>
+        </a>
+      ))}
+    </div>
+  );
+}
 
 const rules = [
   ["A person decides", "Agents flag, explain and suggest. Nothing is sent and nothing is written back to SAP."],
@@ -61,6 +105,14 @@ export default function MissionControl() {
           material they affect.
         </p>
         <Cards items={agents} cols="sm:grid-cols-3" />
+      </Section>
+
+      <Section eyebrow="Plain language" title="Six words you'll see">
+        <p>
+          Supply chain tools are full of acronyms. These six cover almost
+          everything on the screens below.
+        </p>
+        <Cards items={terms} cols="sm:grid-cols-2 lg:grid-cols-3" />
       </Section>
 
       <Section eyebrow="Ground rules" title="What the product will and won't do">
@@ -145,6 +197,60 @@ export default function MissionControl() {
         caption="This morning's supplier check: cases by severity, a day-by-day replay, and every figure tagged by where it came from."
       />
 
+      <Section eyebrow="Key Decision" title="Will it arrive in time? Two questions, two scores">
+        <p>
+          ASN Risk follows every PO line that is still on its way. The team's
+          first screens showed one risk score, and planners kept asking the
+          same thing: late for whom? A truck two days late is fine if the
+          plant has two weeks of stock. So I split it into two questions.
+          GR lateness asks whether the receipt will land after the PO date
+          plus a tolerance. Production impact asks whether stock drops below
+          safety stock before it lands. Both are worked out in code from the
+          carrier's latest arrival date and the plant's stock, never by the
+          AI, and the list opens on the lines that would stop a plant.
+        </p>
+      </Section>
+
+      <Figure
+        src={asn}
+        size="wide"
+        caption="ASN Risk: the two scores as clickable buckets, tolerance settings the planner controls, and the PO lines sorted by production impact."
+      />
+
+      <Section eyebrow="Key Decision" title="Put the dates on one line">
+        <p>
+          A late delivery is a story told in dates: when the supplier
+          confirmed, when the truck should have come, when it will arrive,
+          and when the plant runs out. On a PO line those dates share one
+          timeline. Below them sit the chance the receipt is posted by each
+          day, and the plant's stock with and without this delivery. You can
+          see the gap at a glance, then pick an option, copy a draft to the
+          right person, and record the decision.
+        </p>
+      </Section>
+
+      <FigureGrid>
+        <Figure src={asnLine} caption="A PO line: the verdict in one sentence, then delivery, impact and quantity, and how far the shipment has got." />
+        <Figure src={asnTimeline} caption="The date timeline: every event on one scale, the receipt forecast, and projected stock against safety stock." />
+      </FigureGrid>
+
+      <Section eyebrow="Key Decision" title="Help where people get stuck">
+        <p>
+          New planners and visiting managers kept asking the same questions:
+          what does this number mean, where do I find that supplier, what
+          should I do first. So there is an Ask button in the bottom right of
+          every screen. It knows which page and material you're on, answers
+          in plain words, and takes you straight to the right place. It only
+          reads. Nothing is sent or changed, and every number it quotes comes
+          from the same checks as the page.
+        </p>
+      </Section>
+
+      <FigureGrid>
+        <Figure src={ask} caption="Ask, on a PO line: it knows the material and plant, explains the flag, and suggests the next question." />
+        <Figure src={tour} caption="A guided flow walks the real screens one step at a time, and picks up where you left off." />
+      </FigureGrid>
+
       <Section eyebrow="Process" title="Designing alongside a moving target">
         <p>
           The direction changed three times in the first month: from a
@@ -159,15 +265,17 @@ export default function MissionControl() {
 
       <FigureGrid>
         <Figure src={fdDark} caption="Dark mode, with every text pair checked for WCAG AA contrast." />
-        <Figure src={signin} caption="Sign-in, showing the agents and how they connect." />
+        <Figure src={signin} caption="Sign-in, with the agents, how they connect, and a guided flow for anyone new." />
       </FigureGrid>
 
       <Section eyebrow="Try it" title="Live and clickable">
         <p>
           This is the same front end, running on fictional data. Any access
-          code signs you in. Try Forecast Drift, open a material, or step
-          through the supplier replay.
+          code signs you in. New to supply chain? Pick a guided flow below.
+          Each one takes about a minute and opens the live app with a short
+          walkthrough of the real screens.
         </p>
+        <Flows />
       </Section>
 
       <Reveal className="mt-10">

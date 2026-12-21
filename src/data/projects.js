@@ -33,7 +33,7 @@ export const projects = [
       stats: [
         { value: "3", label: "agents brought into one workspace" },
         { value: "2,700", label: "weekly forecast changes, opened on the few that matter" },
-        { value: "237", label: "screen states checked before every review" },
+        { value: "5", label: "guided flows to try the live app" },
       ],
     },
     accent: "#8b8dff",
@@ -42,7 +42,7 @@ export const projects = [
     dates: "October 2026 to Present",
     tags: ["AI Agents", "Supply Chain", "Decision Support"],
     summary:
-      "A cockpit for material planners where three AI agents flag supply chain risks, explain why, and suggest what to look at first. A person decides everything.",
+      "A cockpit for material planners where three AI agents flag supply chain risks, explain why, and suggest what to look at first, with an Ask assistant and guided flows built in. A person decides everything.",
     liveUrl: "https://gurneyk.github.io/DMP-Showcase/",
     repoUrl: "https://github.com/GurneyK/DMP-Showcase",
     mockDataNote: true,
