@@ -13,6 +13,7 @@ import Contact from "./pages/Contact.jsx";
 const Remitian = lazy(() => import("./pages/Remitian.jsx"));
 const CustomsCity = lazy(() => import("./pages/CustomsCity.jsx"));
 const H3LDesignSystem = lazy(() => import("./pages/H3LDesignSystem.jsx"));
+const MissionControl = lazy(() => import("./pages/MissionControl.jsx"));
 const CCGSCopilot = lazy(() => import("./pages/CCGSCopilot.jsx"));
 const RDAgent = lazy(() => import("./pages/RDAgent.jsx"));
 const PagodaYoga = lazy(() => import("./pages/PagodaYoga.jsx"));
@@ -35,6 +36,7 @@ function App() {
           <Route path="/work/remitian" element={<PageTransition><Remitian /></PageTransition>} />
           <Route path="/work/customscity" element={<PageTransition><CustomsCity /></PageTransition>} />
           <Route path="/work/h3l-design-system" element={<PageTransition><H3LDesignSystem /></PageTransition>} />
+          <Route path="/work/mission-control" element={<PageTransition><MissionControl /></PageTransition>} />
           <Route path="/work/ccgs-copilot" element={<PageTransition><CCGSCopilot /></PageTransition>} />
           <Route path="/work/rd-agent" element={<PageTransition><RDAgent /></PageTransition>} />
           <Route path="/work/pagoda-yoga" element={<PageTransition><PagodaYoga /></PageTransition>} />

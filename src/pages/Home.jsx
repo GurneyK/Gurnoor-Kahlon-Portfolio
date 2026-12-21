@@ -273,7 +273,7 @@ export default function Home() {
                 Work
               </h2>
               <p className="mt-4 max-w-lg text-lg leading-relaxed text-[var(--color-paper-dim)]">
-                Five products. The screenshots and the repos carry most of
+                Six products. The screenshots and the repos carry most of
                 this. The writing is for the parts you can't see in a
                 screenshot: why I made the calls I made.
               </p>

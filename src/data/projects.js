@@ -24,6 +24,30 @@ export const projects = [
     mockDataNote: true,
   },
   {
+    slug: "mission-control",
+    glance: {
+      problem: "Material planners each look after about a thousand materials, and three AI agents were flagging risks in three separate places.",
+      did: "Designed the user flows and the high-fidelity UI for one cockpit that ranks, explains and connects every agent's signals, and built it as a working front end.",
+      outcome: "The screens set the layout and flows for the engineering team's production build. Shown here on fictional data.",
+      team: "Owned the flows and the hi-fi UI. Reviewed weekly with the forecasting, planning and UX leads, then handed the front end to the engineering team.",
+      stats: [
+        { value: "3", label: "agents brought into one workspace" },
+        { value: "2,700", label: "weekly forecast changes, opened on the few that matter" },
+        { value: "237", label: "screen states checked before every review" },
+      ],
+    },
+    accent: "#8b8dff",
+    name: "Mission Control",
+    role: "Senior Front-end UX/UI Designer, Horizon 3 Labs (Unilever)",
+    dates: "October 2026 to Present",
+    tags: ["AI Agents", "Supply Chain", "Decision Support"],
+    summary:
+      "A cockpit for material planners where three AI agents flag supply chain risks, explain why, and suggest what to look at first. A person decides everything.",
+    liveUrl: "https://gurneyk.github.io/DMP-Showcase/",
+    repoUrl: "https://github.com/GurneyK/DMP-Showcase",
+    mockDataNote: true,
+  },
+  {
     slug: "ccgs-copilot",
     glance: {
       problem: "Analysts built category growth narratives by hand from eight or more data sources, and quality depended on who wrote it that cycle.",
